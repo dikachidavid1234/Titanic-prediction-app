@@ -40,3 +40,24 @@ def home():
     }
 
 
+
+
+# prediction endpoint
+@app.post("/predict")
+def predict_survival(passenger: Passenger):
+
+    # converting incoming passenger data into a dataframe
+    passenger_data = pd.DataFrame([passenger.model_dump()])
+
+    # generate a prediction
+    prediction = int(model.predict(passenger_data)[0])
+
+
+    #convert prediction into a readable result
+    result = "survived" if prediction == 1 else "Did not survive"
+
+
+    return{
+        "prediction": prediction,
+        "result": result
+    }
